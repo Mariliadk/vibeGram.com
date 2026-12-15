@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f2">
+    <title>VibeGram — Your kind of social</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="VibeGram home">
+        <span class="brand-mark" aria-hidden="true">v.</span>
+        <span>VibeGram</span>
+      </a>
+      <div class="topbar-actions">
+        <label class="profile-switcher">
+          <span class="profile-label">Viewing as</span>
+          <select id="profile-switcher" aria-label="Switch your VibeGram profile">
+            <option value="elena">Elena — Travel</option>
+            <option value="giannis">Giannis — Tech</option>
+            <option value="maria">Maria — Food</option>
+          </select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </label>
+        <button class="new-post-button" id="open-post-dialog" type="button"><span aria-hidden="true">＋</span> New Post</button>
+        <button class="settings-button" id="open-settings" type="button"><span aria-hidden="true">⚙</span><span>Settings</span></button>
+      </div>
+    </header>
+
+    <main id="feed-view">
+      <section class="intro">
+        <p class="eyebrow">A LITTLE MORE OF WHAT YOU LOVE</p>
+        <h1>Your people.<br>Your <span>kind of feed.</span></h1>
+        <p class="intro-copy">A calmer corner of the internet, with people and ideas worth your time. Switch profiles to see your recommendations reshuffle.</p>
+      </section>
+
+      <section class="feed-shell" aria-label="VibeGram social feed">
+        <div class="feed-heading">
+          <div>
+            <p class="eyebrow">THE GOOD STUFF</p>
+            <h2>Picked for you</h2>
+          </div>
+          <span class="model-badge"><span class="status-dot"></span> Decision Tree recommendations</span>
+        </div>
+        <div class="feed-tabs" role="group" aria-label="Choose feed">
+          <button type="button" class="feed-tab active" data-feed="recommended" aria-pressed="true">For you <span aria-hidden="true">✦</span></button>
+          <button type="button" class="feed-tab" data-feed="following" aria-pressed="false">Following</button>
+        </div>
+        <div class="feed-list" id="feed-list" aria-live="polite">
+          <p class="loading-message">Finding your people…</p>
+        </div>
+        <p class="feed-footnote">Recommendations are ranked with a Decision Tree trained on a synthetic social dataset.</p>
+      </section>
+
+      <footer class="page-footer">
+        <span>VIBEGRAM <span class="footer-divider">/</span> A SOCIAL EXPLORATION</span>
+        <span>Make room for good things.</span>
+      </footer>
+    </main>
+
+    <main id="settings-view" hidden>
+      <section class="settings-page">
+        <button class="back-to-feed" id="back-to-feed" type="button"><span aria-hidden="true">←</span> Back to feed</button>
+        <div class="settings-intro">
+          <p class="eyebrow">SETTINGS · YOUR SPACE, YOUR PACE</p>
+          <h1>Activity <span>&amp; insights.</span></h1>
+          <p class="intro-copy">A little perspective on how you spend your time, and what the VibeGram model sees in your feed.</p>
+        </div>
+
+        <section class="settings-card" aria-labelledby="activity-heading">
+          <div class="settings-card-heading">
+            <div>
+              <p class="eyebrow">TIME &amp; INTERACTIONS</p>
+              <h2 id="activity-heading">Your activity <span id="activity-profile-name"></span></h2>
+            </div>
+            <span class="step-tag">THIS WEEK</span>
+          </div>
+          <div class="activity-summary" id="activity-summary"></div>
+          <div class="chart-heading">
+            <h3>Daily time spent</h3>
+            <span>Estimated minutes · updates as you interact</span>
+          </div>
+          <div class="activity-chart" id="activity-chart" role="img" aria-label="Daily app time across this week"></div>
+          <div class="activity-counts" id="activity-counts"></div>
+          <div class="activity-tools">
+            <form class="quick-activity-form" id="quick-activity-form">
+              <label for="quick-activity-type">Log a quick test interaction</label>
+              <div class="quick-activity-controls">
+                <select id="quick-activity-type" name="type">
+                  <option value="likes">Like</option>
+                  <option value="follows">Follow</option>
+                  <option value="posts">Post created</option>
+                  <option value="whyViews">“Why recommended?” view</option>
+                </select>
+                <button class="secondary-button" type="submit">Log interaction</button>
+              </div>
+            </form>
+            <button class="reset-button" id="reset-activity" type="button">Reset demo activity</button>
+          </div>
+          <p class="activity-feedback" id="activity-feedback" aria-live="polite"></p>
+        </section>
+
+        <section class="settings-card prediction-settings" aria-labelledby="prediction-heading">
+          <div class="settings-card-heading">
+            <div>
+              <p class="eyebrow">MODEL TRANSPARENCY</p>
+              <h2 id="prediction-heading">Predictions &amp; Decision Tree insights</h2>
+            </div>
+            <span class="step-tag"><span class="status-dot"></span> TRAINED MODEL</span>
+          </div>
+          <p class="settings-description">Test a post idea with the same Decision Tree that ranks your feed. Results show the model’s estimated engagement and the exact rules followed for the active profile.</p>
+          <form class="prediction-test-form" id="settings-prediction-form">
+            <label class="dialog-field" for="test-category">
+              <span>Post category</span>
+              <select id="test-category" name="category" required>
+                <option value="travel">Travel</option>
+                <option value="tech">Tech</option>
+                <option value="food">Food</option>
+                <option value="fitness">Fitness</option>
+                <option value="art">Art</option>
+              </select>
+            </label>
+            <label class="dialog-field" for="test-followers">
+              <span>Audience size</span>
+              <input id="test-followers" name="followers" type="number" min="500" max="100000" step="500" value="12000" required>
+            </label>
+            <label class="dialog-field" for="test-hashtags">
+              <span>Hashtags</span>
+              <input id="test-hashtags" name="hashtags" type="number" min="0" max="10" value="4" required>
+            </label>
+            <label class="dialog-field" for="test-media">
+              <span>Format</span>
+              <select id="test-media" name="media">
+                <option value="1">Photo / visual</option>
+                <option value="0">Text only</option>
+              </select>
+            </label>
+            <label class="dialog-field" for="test-hour">
+              <span>Posting hour <small>24-hour local time</small></span>
+              <input id="test-hour" name="hour" type="number" min="0" max="23" value="18" required>
+            </label>
+            <button class="publish-button run-prediction-button" type="submit">Run Test Prediction <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="test-prediction-result" id="test-prediction-result" aria-live="polite">
+            <div class="prediction-result-header">
+              <div>
+                <p class="eyebrow">EXPECTED ENGAGEMENT</p>
+                <p class="prediction-level" id="prediction-level">Ready when you are</p>
+              </div>
+              <p class="prediction-rate"><span id="prediction-rate">—</span><span>%</span></p>
+            </div>
+            <div class="prediction-rules">
+              <h3>Decision path</h3>
+              <ol id="prediction-path"><li>Run a test to see the model rules.</li></ol>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="post-dialog" id="new-post-dialog" aria-labelledby="dialog-title">
+      <form class="post-form" id="new-post-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">MAKE SOMETHING TO SHARE</p>
+            <h2 id="dialog-title">Create a post</h2>
+          </div>
+          <button class="close-dialog" type="button" id="close-post-dialog" aria-label="Close dialog">×</button>
+        </div>
+        <label class="dialog-field" for="post-category">
+          <span>Category</span>
+          <select id="post-category" name="category" required>
+            <option value="travel">Travel</option>
+            <option value="tech">Tech</option>
+            <option value="food">Food</option>
+            <option value="fitness">Fitness</option>
+            <option value="art">Art</option>
+          </select>
+        </label>
+        <label class="dialog-field" for="post-caption">
+          <span>Caption</span>
+          <textarea id="post-caption" name="caption" rows="4" maxlength="240" placeholder="What's on your mind?" required></textarea>
+        </label>
+        <label class="dialog-field" for="post-hashtags">
+          <span>Hashtags <small>Separate with commas</small></span>
+          <input id="post-hashtags" name="hashtags" type="text" placeholder="weekend, littlethings, goodlight">
+        </label>
+        <label class="dialog-field" for="post-photo">
+          <span>Photo <small>Choose a category preset</small></span>
+          <select id="post-photo" name="photo"></select>
+        </label>
+        <label class="dialog-field" for="post-image-url">
+          <span>Or paste an image URL <small>HTTPS recommended</small></span>
+          <input id="post-image-url" name="imageUrl" type="url" placeholder="https://example.com/photo.jpg">
+        </label>
+        <label class="dialog-field" for="post-hour">
+          <span>Posting hour <small>24-hour local time</small></span>
+          <input id="post-hour" name="hour" type="number" min="0" max="23" value="18" required>
+        </label>
+        <div class="dialog-actions">
+          <p>We'll estimate engagement before sharing.</p>
+          <button class="publish-button" type="submit">Publish &amp; Predict <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
